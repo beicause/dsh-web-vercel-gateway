@@ -123,6 +123,8 @@ Reverting means setting those two values back to `deepseek-search-api` and `deep
 
 Errors are `@deepseek-ai/dsh-web`'s `WebError`, a `HarnessError` subclass, so the harness reports these codes instead of `UNKNOWN`. Every harness package is a peer dependency for that reason: the loader routes a bare import of a package the importing tree declares as a peer to the installation's copy, which is the instance whose `instanceof` the harness checks.
 
+The peer ranges name each prerelease line explicitly, as in `^4.0.0 || ^4.2.0-0` for Cordis and `^0.2.0-rc.1 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.0` for the harness packages. A bare `*` admits the harness prereleases to the boot-time requirement check, which evaluates with prereleases enabled, but plain semver excludes every prerelease of a `major.minor.patch` tuple that the range never mentions, so a bare `*` is rejected by npm for exactly the versions this plugin targets. Naming each line satisfies both evaluations without widening to a later major.
+
 ## Development
 
 Use Bun for development. The DeepSeek Harness host loads the plugin on Node.js 24.9 or later.

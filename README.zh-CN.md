@@ -123,6 +123,12 @@ bundle 只注册 provider，不替你选中。在 profile 自己的 patch 层写
 
 错误是 `@deepseek-ai/dsh-web` 的 `WebError`，即 `HarnessError` 的子类，因此 harness 报出这些错误码而不是 `UNKNOWN`。所有 harness 包都是 peer dependency，正是为此：加载器会把「导入树在 peerDependencies 里声明过的包」的裸导入路由到安装树里那一份，而那才是 harness 用 `instanceof` 检查的实例。
 
+peer 范围逐个点名预发布版线，例如 Cordis 的 `^4.0.0 || ^4.2.0-0`、harness 包的
+`^0.2.0-rc.1 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.0`。裸 `*` 能让 harness 启动时的
+依赖要求检查放行预发布版（该检查启用预发布版参与匹配），但标准 semver 会排除范围未提及的
+`major.minor.patch` 元组的一切预发布版，于是 `*` 恰恰是 npm 对本插件目标版本唯一会拒绝的写法。
+逐条点名同时满足两处判定，也不会放宽到更高的 major。
+
 ## 开发
 
 开发时使用 Bun。DeepSeek Harness 宿主在 Node.js 24.9 或更高版本中加载插件。
