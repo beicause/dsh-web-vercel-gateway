@@ -22,13 +22,14 @@
     "README.zh-CN.md",
     "LICENSE"
   ],
+  "packageManager": "bun@1.4.5",
   "engines": {
     "node": ">=24.9"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "smoke": "node scripts/smoke.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "test": "bun test",
+    "smoke": "bun scripts/smoke.mjs",
+    "typecheck": "bun check"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
@@ -49,7 +50,6 @@
     "@deepseek-ai/dsh-launch-environment": "0.2.2-rc.2",
     "@deepseek-ai/dsh-web": "0.2.2-rc.2",
     "@deepseek-ai/schemastery": "3.19.0",
-    "@types/node": "^26.6.4",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.4"
   }
 }

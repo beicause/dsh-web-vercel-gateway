@@ -125,12 +125,14 @@ bundle 只注册 provider，不替你选中。在 profile 自己的 patch 层写
 
 ## 开发
 
+开发时使用 Bun。DeepSeek Harness 宿主在 Node.js 24.9 或更高版本中加载插件。
+
 ```sh
-pnpm install                 # 开发依赖：typescript、@types/node、各 peer 包
-pnpm typecheck               # 用 tsc --noEmit 检查带 JSDoc 类型的源码与测试
-pnpm test                    # 全离线：本地服务扮成网关说同一套事件协议
-AI_GATEWAY_API_KEY=vck_... pnpm smoke   # 真实跑一次搜索与一次抓取
-AI_GATEWAY_API_KEY=vck_... AI_GATEWAY_MODEL=google/gemini-2.5-flash-lite pnpm smoke   # 跳过发现
+bun install --frozen-lockfile
+bun check                    # 检查带 JSDoc 类型的源码与测试
+bun test                     # 通过本地事件流服务运行离线测试
+AI_GATEWAY_API_KEY=vck_... bun run smoke   # 真实跑一次搜索与一次抓取
+AI_GATEWAY_API_KEY=vck_... AI_GATEWAY_MODEL=google/gemini-2.5-flash-lite bun run smoke   # 跳过发现
 ```
 
 源码是带 JSDoc 类型的 JavaScript，因此没有构建步骤：加载器导入的就是 `index.js`，`tsconfig.json` 只做检查。它的 `preserveSymlinks` 特意保持关闭——原因见该文件的注释。

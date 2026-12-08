@@ -1,14 +1,11 @@
 {
-  // The sources are JavaScript with JSDoc types, so the compiler checks them
-  // without emitting; `allowJs` + `checkJs` is what makes `tsc -p` a typecheck
-  // rather than a no-op, and `noEmit` keeps the package build-free.
+  // `allowJs` includes the JavaScript sources, and `checkJs` lets `bun check`
+  // report type errors in them using their JSDoc types.
   //
-  // `preserveSymlinks` stays off: the peer packages live under node_modules as
-  // symlinks into the store, and a peer's own type file names packages that
-  // only its store entry depends on. Following the real path is what lets
-  // `@deepseek-ai/dsh-web`'s declaration resolve `@deepseek-ai/dsh-llm` and so
-  // see `WebError`'s base class; preserving the symlink leaves that import
-  // unresolved and the base class empty.
+  // Keep `preserveSymlinks` off for isolated installs that link peer packages
+  // into node_modules. Resolving their real paths puts TypeScript where it can
+  // find dependencies of those peers. For example, `@deepseek-ai/dsh-web` needs
+  // to resolve `@deepseek-ai/dsh-llm` to see the base class of `WebError`.
   "compilerOptions": {
     "target": "es2022",
     "lib": ["es2022"],

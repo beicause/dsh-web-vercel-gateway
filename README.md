@@ -125,12 +125,14 @@ Errors are `@deepseek-ai/dsh-web`'s `WebError`, a `HarnessError` subclass, so th
 
 ## Development
 
+Use Bun for development. The DeepSeek Harness host loads the plugin on Node.js 24.9 or later.
+
 ```sh
-pnpm install                 # dev dependencies: typescript, @types/node, the peer packages
-pnpm typecheck               # tsc --noEmit over the JSDoc-typed sources and tests
-pnpm test                    # offline: a local server speaks the event protocol
-AI_GATEWAY_API_KEY=vck_... pnpm smoke   # one real search and one real fetch
-AI_GATEWAY_API_KEY=vck_... AI_GATEWAY_MODEL=google/gemini-2.5-flash-lite pnpm smoke   # skip discovery
+bun install --frozen-lockfile
+bun check                    # check the JSDoc-typed sources and tests
+bun test                     # offline tests using a local event-stream server
+AI_GATEWAY_API_KEY=vck_... bun run smoke   # one real search and one real fetch
+AI_GATEWAY_API_KEY=vck_... AI_GATEWAY_MODEL=google/gemini-2.5-flash-lite bun run smoke   # skip discovery
 ```
 
 The sources are JavaScript with JSDoc types, so there is no build step: `index.js` is what the loader imports, and `tsconfig.json` only checks it. Its `preserveSymlinks` stays off on purpose — see the comment there.
